@@ -1240,7 +1240,8 @@ function parseProducts() {
     const specsM = [...body.matchAll(/\{\s*label:\s*'([^']*)',\s*value:\s*'([^']*)'\s*\}/g)];
     const inStockM = body.match(/inStock:\s*(true|false)/);
     const inStock = inStockM ? inStockM[1] === 'true' : true;
-    // Деякі товари мають додаткові поля (variants/polarizations/datasheets/vswr),
+    // Деякі товари мають додаткові поля (variants/polarizations/datasheets/vswr,
+    // а також плоскі ds* характеристики варіантів з технічних паспортів),
     // які ця адмінка не редагує напряму — зберігаємо їх "як є", щоб не втратити при збереженні.
     let extraRaw = '';
     const vIdx = body.indexOf('variants:');
