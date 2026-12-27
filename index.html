@@ -571,6 +571,32 @@
       letter-spacing: 1px;
       color: var(--text);
       margin-bottom: 8px;
+      line-height: 1.2;
+      overflow: visible;
+      white-space: normal;
+      text-overflow: unset;
+    }
+
+    /* Antenna name + eye-catching GHz band (runtime-enhanced; admin keeps plain <h3>) */
+    .product-title-base {
+      display: block;
+      font-size: 0.78em;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--text2);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .product-freq {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      color: var(--accent2);
+      line-height: 1.05;
+      white-space: nowrap;
     }
 
     .product-info p {
@@ -1094,8 +1120,25 @@
         border: 1px solid var(--border);
         border-radius: 6px;
       }
-      .product-info { padding: 12px; }
-      .product-info h3 { font-size: 0.78rem; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .product-info { padding: 10px; }
+      .product-info h3 {
+        font-size: 0.9rem;
+        letter-spacing: 0.4px;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        margin-bottom: 6px;
+      }
+      .product-title-base {
+        font-size: 0.68rem;
+        letter-spacing: 0.8px;
+        white-space: normal;
+      }
+      .product-freq {
+        font-size: 1.35rem;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
       .product-info p { font-size: 0.75rem; }
       .product-tag { font-size: 0.55rem; padding: 3px 8px; }
       .product-img .favorite-badge {
@@ -1546,6 +1589,30 @@
       letter-spacing: 0.8px;
       line-height: 1.2;
       color: var(--text);
+      overflow: visible;
+      white-space: normal;
+    }
+
+    .featured-body .product-title-base {
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .featured-body .product-freq {
+      font-size: 1.45rem;
+      letter-spacing: 1.2px;
+      margin-bottom: 2px;
+    }
+
+    .featured-gain {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--text2);
+      line-height: 1.2;
     }
 
     .featured-specs {
@@ -1634,7 +1701,10 @@
       .featured-card { grid-template-columns: 96px 1fr; }
       .featured-img { min-height: 130px; }
       .featured-body { padding: 10px; gap: 6px; }
-      .featured-body h3 { font-size: 0.88rem; }
+      .featured-body h3 { font-size: 0.88rem; white-space: normal; overflow: visible; }
+      .featured-body .product-title-base { font-size: 0.64rem; }
+      .featured-body .product-freq { font-size: 1.28rem; white-space: nowrap; }
+      .featured-gain { font-size: 0.75rem; }
       .featured-body .favorite-badge {
         font-size: 0.48rem;
         padding: 3px 6px 3px 5px;
@@ -2685,15 +2755,32 @@
     if (e.target === document.getElementById('vswrLightbox')) closeVswrLightbox();
   }
 
-  // Inject VSWR teasers into catalog cards that have measurement data (runtime — admin republish safe).
-  function injectVswrCatalogTeasers() {
-    document.querySelectorAll('#cat-ant .product-card').forEach(card => {
-      const id = productIdFromCard(card);
-      const p = id && products[id];
-      if (!p || !p.vswr) return;
-      const info = card.querySelector('.product-info');
-      if (!info || info.querySelector('.vswr-teaser')) return;
-      info.insertAdjacentHTML('beforeend', vswrTeaserHTML(id, p.vswr, { compact: true }));
+  // Split «РУПОРНА АНТЕНА 6–7 ГГц» into base name + single-line GHz for card prominence.
+  // Leaves titles without a GHz band (e.g. «В процесі розробки...») unchanged.
+  function splitAntennaTitle(title) {
+    const text = String(title || '').trim();
+    const m = text.match(/^(.*?)(\d+(?:[.,]\d+)?\s*[–\-—]\s*\d+(?:[.,]\d+)?\s*ГГц|\d+(?:[.,]\d+)?\s*ГГц)\s*$/i);
+    if (!m || !m[2]) return { base: text, freq: '' };
+    return { base: (m[1] || '').trim(), freq: m[2].trim() };
+  }
+
+  function antennaTitleHTML(title) {
+    const { base, freq } = splitAntennaTitle(title);
+    if (!freq) return escapeHtml(base || title || '');
+    const basePart = base
+      ? `<span class="product-title-base">${escapeHtml(base)}</span>`
+      : '';
+    return `${basePart}<span class="product-freq">${escapeHtml(freq)}</span>`;
+  }
+
+  // Enhance catalog card titles so GHz is fully visible and prominent (admin keeps plain <h3>).
+  // VSWR / КСХН graph stays only in the product detail modal — not on card previews.
+  function enhanceCatalogCardTitles() {
+    document.querySelectorAll('#cat-ant .product-card .product-info h3').forEach(h3 => {
+      if (h3.querySelector('.product-freq')) return;
+      const raw = (h3.textContent || '').trim();
+      const html = antennaTitleHTML(raw);
+      if (html !== escapeHtml(raw)) h3.innerHTML = html;
     });
   }
 
@@ -3600,6 +3687,10 @@
       const specs = featuredSpecsForVariant(p, variant);
       const name = `${p.title}, ${variant.label}`;
       const showQc = p.tag === 'Антени' && !/розробк/i.test(p.title || '');
+      const titleParts = splitAntennaTitle(p.title);
+      const titleHTML = titleParts.freq
+        ? `${antennaTitleHTML(p.title)}<span class="featured-gain">${escapeHtml(variant.label)}</span>`
+        : escapeHtml(name);
 
       return `
       <article class="featured-card">
@@ -3609,7 +3700,7 @@
         </div>
         <div class="featured-body">
           ${favoriteBadgeHTML()}
-          <h3>${escapeHtml(name)}</h3>
+          <h3>${titleHTML}</h3>
           <div class="featured-specs">
             ${specs.map(s => `<div class="featured-spec"><strong>${escapeHtml(s.label)}</strong><span>${escapeHtml(s.value)}</span></div>`).join('')}
           </div>
@@ -3629,7 +3720,7 @@
 
   sortAntennaCatalogByFrequency();
   markFeaturedCatalogCards();
-  injectVswrCatalogTeasers();
+  enhanceCatalogCardTitles();
   renderFeaturedBestsellers();
   injectSeoJsonLd();
   initRfqForm();
