@@ -1270,6 +1270,20 @@
       margin-bottom: 8px;
       display: inline-block;
     }
+    .modal-tag[hidden] {
+      display: none !important;
+    }
+
+    .modal-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .modal-status-row .stock-badge {
+      margin: 0;
+    }
 
     .modal-header h3 {
       font-family: var(--font-heading);
@@ -1381,8 +1395,8 @@
     }
 
     /* QC badge lives in the product detail modal (not on catalog/featured previews) */
-    .modal-qc {
-      margin-top: 8px;
+    .modal-status-row .modal-qc {
+      margin-top: 0;
     }
     .modal-qc[hidden] {
       display: none !important;
@@ -2692,8 +2706,10 @@
       <div>
         <span class="modal-tag" id="modalTag"></span>
         <h3 id="modalTitle"></h3>
-        <span class="stock-badge" id="modalStock"></span>
-        <span class="qc-badge modal-qc" id="modalQc" hidden>✓ Перевірено на R&amp;S ZNH18</span>
+        <div class="modal-status-row">
+          <span class="stock-badge" id="modalStock"></span>
+          <span class="qc-badge modal-qc" id="modalQc" hidden>✓ Перевірено на R&amp;S ZNH18</span>
+        </div>
       </div>
       <button class="modal-close" onclick="closeModalDirect()">✕</button>
     </div>
@@ -3251,7 +3267,16 @@
         if (idx >= 0) currentVariantIndex = idx;
       }
     }
-    document.getElementById('modalTag').textContent = p.tag;
+    const tagEl = document.getElementById('modalTag');
+    // Antenna category is already clear from the product title; hide the tag in the detail modal too.
+    // Keep modalTag for non-antenna categories (РЕБ / other) when those cards open.
+    if (id.startsWith('ant')) {
+      tagEl.hidden = true;
+      tagEl.textContent = '';
+    } else {
+      tagEl.hidden = false;
+      tagEl.textContent = p.tag || '';
+    }
     document.getElementById('modalTitle').textContent = p.title;
     document.getElementById('modalDesc').textContent = p.desc;
     const stockEl = document.getElementById('modalStock');
