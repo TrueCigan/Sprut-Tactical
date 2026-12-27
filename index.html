@@ -2759,11 +2759,11 @@
 
   // Product data
   const products = {
-    'ant1': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 6–7 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Доступна у трьох варіаціях підсилення: 14, 18 та 21 dBi, а також у різних варіаціях поляризації.', specs: [{ label: 'Діапазон (КСХ < 2)', value: '5.6–7.3 ГГц' }, { label: 'Діапазон (КСХ < 1.5)', value: '5.7–7.0 ГГц' }, { label: 'Підсилення', value: '14 / 18 / 21 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Промінь ДС', value: '33°' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Габарити', value: '135×82×82 мм' }, { label: 'Вага', value: '130 г' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '14 dBi', price: 6100, dsCode: 'ST 6-7-14', dsRange: '5.8–7.2 ГГц', dsGain: '14–15 dBi', dsBeam: '33°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '155×82×82 мм', dsWeight: '130 г' }, { label: '18 dBi', price: 6800, dsCode: 'ST 6-7-18', dsRange: '5.8–7.2 ГГц', dsGain: '17–18 dBi', dsBeam: '19°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '230×130×130 мм', dsWeight: '350 г' }, { label: '21 dBi', price: 7400, dsCode: 'ST 6-7-21', dsRange: '5.8–7.2 ГГц', dsGain: '20–21 dBi', dsBeam: '14°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '350×210×210 мм', dsWeight: '660 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], datasheets: ['datasheets/ST_6-7-14.pdf', 'datasheets/ST_6-7-18.pdf', 'datasheets/ST_6-7-21.pdf'], vswr: { img: 'img/quality/vswr_6-7ghz.jpg', range: '5.735–7.475 ГГц', min: '1.07', at: '6.5 ГГц' } },
-    'ant2': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 5–6 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Доступна у чотирьох варіаціях підсилення: 14, 16, 18 та 21 dBi, а також у різних варіаціях поляризації.', specs: [{ label: 'Діапазон (КСХ < 2)', value: '4.7–6.4 ГГц' }, { label: 'Діапазон (КСХ < 1.5)', value: '4.8–6.3 ГГц' }, { label: 'Підсилення', value: '14 / 16 / 18 / 21 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Промінь ДС', value: '33°' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Габарити', value: '135×82×82 мм' }, { label: 'Вага', value: '180 г' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '14 dBi', price: 6500, dsCode: 'ST 5-6-14', dsRange: '4.8–6.2 ГГц', dsGain: '14–15 dBi', dsBeam: '33°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '160×95×95 мм', dsWeight: '180 г' }, { label: '16 dBi', price: 6800, specVswr: 'менше 1.5 у робочому діапазоні' }, { label: '18 dBi', price: 7100, dsCode: 'ST 5-6-18', dsRange: '4.8–6.2 ГГц', dsGain: '17–18 dBi', dsBeam: '19°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '260×155×155 мм', dsWeight: '390 г' }, { label: '21 dBi', price: 7700, dsCode: 'ST 5-6-21', dsRange: '4.8–6.2 ГГц', dsGain: '20–21 dBi', dsBeam: '14°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '410×220×220 мм', dsWeight: '690 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], datasheets: ['datasheets/ST_5-6-14.pdf', '', 'datasheets/ST_5-6-18.pdf', 'datasheets/ST_5-6-21.pdf'], vswr: { img: 'img/quality/vswr_5-6ghz.jpg', range: '4.780–6.295 ГГц', min: '1.17', at: '5.5 ГГц' } },
-    'ant11': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 7–8 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Доступна у трьох варіаціях підсилення: 14, 18 та 21 dBi, а також у різних варіаціях поляризації.', specs: [{ label: 'Діапазон', value: '7–8 ГГц' }, { label: 'Підсилення', value: '14 / 18 / 21 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '14 dBi', price: 5500, dsCode: 'ST 7-8-14', dsRange: '7–8 ГГц', dsGain: '14–15 dBi', dsBeam: '33°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '135×82×82 мм', dsWeight: '85 г' }, { label: '18 dBi', price: 5900, dsCode: 'ST 7-8-18', dsRange: '7–8 ГГц', dsGain: '18–19 dBi', dsBeam: '19°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '180×110×110 мм', dsWeight: '190 г' }, { label: '21 dBi', price: 6700, dsCode: 'ST 7-8-21', dsRange: '7–8 ГГц', dsGain: '21–22 dBi', dsBeam: '14°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '340×210×210 мм', dsWeight: '630 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], datasheets: ['datasheets/ST_7-8-14.pdf', 'datasheets/ST_7-8-18.pdf', 'datasheets/ST_7-8-21.pdf'], vswr: { img: 'img/quality/vswr_7-8ghz.jpg', range: '6.788–8.643 ГГц', min: '1.06', at: '7.505 ГГц' } },
-    'ant13': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 8–9 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Підсилення 18 dBi.', specs: [{ label: 'Діапазон', value: '8–9 ГГц' }, { label: 'Підсилення', value: '18 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '18 dBi', price: 5800 }], vswr: { img: 'img/quality/vswr_8-9ghz.jpg', range: '7.640–9.580 ГГц', min: '1.22', at: '8.505 ГГц' } },
-    'ant14': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 4–5 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Підсилення 16 dBi; доступні варіації поляризації RHCP, LHCP та RHCP+LHCP.', specs: [{ label: 'Діапазон', value: '4–5 ГГц' }, { label: 'Підсилення', value: '16 dBi' }, { label: 'КСХ', value: 'менше 1.5 у робочому діапазоні' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '16 dBi', price: 8700, specVswr: 'менше 1.5 у робочому діапазоні' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], vswr: { img: 'img/quality/vswr_3.5-4.5ghz.jpg', range: '3.540–4.590 ГГц', min: '1.04', at: '4.0 ГГц' } },
+    'ant1': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 6–7 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Доступна у трьох варіаціях підсилення: 14, 18 та 21 dBi, а також у різних варіаціях поляризації.', specs: [{ label: 'Діапазон (КСХ < 2)', value: '5.6–7.3 ГГц' }, { label: 'Діапазон (КСХ < 1.5)', value: '5.7–7.0 ГГц' }, { label: 'Підсилення', value: '14 / 18 / 21 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Габарити', value: '135×82×82 мм' }, { label: 'Вага', value: '130 г' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '14 dBi', price: 6100, dsCode: 'ST 6-7-14', dsRange: '5.8–7.2 ГГц', dsGain: '14–15 dBi', dsBeam: '33°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '155×82×82 мм', dsWeight: '130 г' }, { label: '18 dBi', price: 6800, dsCode: 'ST 6-7-18', dsRange: '5.8–7.2 ГГц', dsGain: '17–18 dBi', dsBeam: '19°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '230×130×130 мм', dsWeight: '350 г' }, { label: '21 dBi', price: 7400, dsCode: 'ST 6-7-21', dsRange: '5.8–7.2 ГГц', dsGain: '20–21 dBi', dsBeam: '14°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '350×210×210 мм', dsWeight: '660 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], datasheets: ['datasheets/ST_6-7-14.pdf', 'datasheets/ST_6-7-18.pdf', 'datasheets/ST_6-7-21.pdf'], vswr: { img: 'img/quality/vswr_6-7ghz.jpg', range: '5.735–7.475 ГГц', min: '1.07', at: '6.5 ГГц' } },
+    'ant2': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 5–6 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Доступна у чотирьох варіаціях підсилення: 14, 16, 18 та 21 dBi, а також у різних варіаціях поляризації.', specs: [{ label: 'Діапазон (КСХ < 2)', value: '4.7–6.4 ГГц' }, { label: 'Діапазон (КСХ < 1.5)', value: '4.8–6.3 ГГц' }, { label: 'Підсилення', value: '14 / 16 / 18 / 21 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Габарити', value: '135×82×82 мм' }, { label: 'Вага', value: '180 г' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '14 dBi', price: 6500, dsCode: 'ST 5-6-14', dsRange: '4.8–6.2 ГГц', dsGain: '14–15 dBi', dsBeam: '33°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '160×95×95 мм', dsWeight: '180 г' }, { label: '16 dBi', price: 6800, specVswr: 'менше 1.5 у робочому діапазоні' }, { label: '18 dBi', price: 7100, dsCode: 'ST 5-6-18', dsRange: '4.8–6.2 ГГц', dsGain: '17–18 dBi', dsBeam: '19°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '260×155×155 мм', dsWeight: '390 г' }, { label: '21 dBi', price: 7700, dsCode: 'ST 5-6-21', dsRange: '4.8–6.2 ГГц', dsGain: '20–21 dBi', dsBeam: '14°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '410×220×220 мм', dsWeight: '690 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], datasheets: ['datasheets/ST_5-6-14.pdf', '', 'datasheets/ST_5-6-18.pdf', 'datasheets/ST_5-6-21.pdf'], vswr: { img: 'img/quality/vswr_5-6ghz.jpg', range: '4.780–6.295 ГГц', min: '1.17', at: '5.5 ГГц' } },
+    'ant11': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 7–8 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Доступна у трьох варіаціях підсилення: 14, 18 та 21 dBi, а також у різних варіаціях поляризації.', specs: [{ label: 'Діапазон', value: '7–8 ГГц' }, { label: 'Підсилення', value: '14 / 18 / 21 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '14 dBi', price: 5500, dsCode: 'ST 7-8-14', dsRange: '7–8 ГГц', dsGain: '14–15 dBi', dsBeam: '33°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '135×82×82 мм', dsWeight: '85 г' }, { label: '18 dBi', price: 5900, dsCode: 'ST 7-8-18', dsRange: '7–8 ГГц', dsGain: '18–19 dBi', dsBeam: '19°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '180×110×110 мм', dsWeight: '190 г' }, { label: '21 dBi', price: 6700, dsCode: 'ST 7-8-21', dsRange: '7–8 ГГц', dsGain: '21–22 dBi', dsBeam: '14°', dsPol: 'RHCP', dsVswr: 'не більше 2', dsConnector: 'SMA', dsSize: '340×210×210 мм', dsWeight: '630 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], datasheets: ['datasheets/ST_7-8-14.pdf', 'datasheets/ST_7-8-18.pdf', 'datasheets/ST_7-8-21.pdf'], vswr: { img: 'img/quality/vswr_7-8ghz.jpg', range: '6.788–8.643 ГГц', min: '1.06', at: '7.505 ГГц' } },
+    'ant13': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 8–9 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Підсилення 18 dBi.', specs: [{ label: 'Діапазон', value: '8–9 ГГц' }, { label: 'Підсилення', value: '18 dBi' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Розміри', value: '104×104×165 мм' }, { label: 'Вага', value: '165 г' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '18 dBi', price: 5800, specSize: '104×104×165 мм', specWeight: '165 г' }], vswr: { img: 'img/quality/vswr_8-9ghz.jpg', range: '7.640–9.580 ГГц', min: '1.22', at: '8.505 ГГц' } },
+    'ant14': { tag: 'Антени', title: 'РУПОРНА АНТЕНА 4–5 ГГц', desc: 'Рупорна антена з металевого хвилеводу у формі рупора, призначена для фокусування та направлення радіохвиль у вузький промінь. Матеріал — алюміній. Підсилення 16 dBi; доступні варіації поляризації RHCP, LHCP та RHCP+LHCP.', specs: [{ label: 'Діапазон', value: '4–5 ГГц' }, { label: 'Підсилення', value: '16 dBi' }, { label: 'КСХ', value: 'менше 1.5 у робочому діапазоні' }, { label: 'Потужність', value: '50 Вт' }, { label: 'Вхідний опір', value: '50 Ом' }, { label: 'ККД', value: '90%' }, { label: 'Розміри', value: '170×170×275 мм' }, { label: 'Вага', value: '480 г' }, { label: 'Температура', value: '-40…+85 °C' }, { label: 'Матеріал', value: 'Алюміній' }], inStock: true, variants: [{ label: '16 dBi', price: 8700, specVswr: 'менше 1.5 у робочому діапазоні', specSize: '170×170×275 мм', specWeight: '480 г' }], polarizations: [{ label: 'RHCP', surcharge: 0 }, { label: 'LHCP', surcharge: 0 }, { label: 'RHCP+LHCP', surcharge: 500 }], vswr: { img: 'img/quality/vswr_3.5-4.5ghz.jpg', range: '3.540–4.590 ГГц', min: '1.04', at: '4.0 ГГц' } },
     'ant3': { tag: 'Антени', title: 'В процесі розробки...', desc: 'Опис буде додано пізніше.', specs: [{ label: 'Тип', value: 'всеспрямована' }, { label: 'Діапазон', value: '100–1000 МГц' }, { label: 'Підсилення', value: '5 dBi' }, { label: 'Вага', value: '280 г' }], inStock: false },
     'ant4': { tag: 'Антени', title: 'В процесі розробки...', desc: 'Опис буде додано пізніше.', specs: [{ label: 'Діапазон', value: 'GPS L1/L2, ГЛОНАСС' }, { label: 'Підсилення', value: '28 dB LNA' }, { label: 'Вага', value: '85 г' }], inStock: false }
   };
@@ -3403,6 +3403,57 @@
     return !!(variant && /^16\s*dBi$/i.test(String(variant.label || '').trim()));
   }
 
+  function isReleasedHornAntenna(product) {
+    return !!(product
+      && product.tag === 'Антени'
+      && product.variants
+      && product.variants.length
+      && !/в процесі розробки/i.test(product.title || ''));
+  }
+
+  // Beamwidth depends only on gain (owner). 16 dBi angle not published yet — omit.
+  function beamAngleForVariant(variant) {
+    if (!variant) return null;
+    const g = String(variant.label || '').trim().toLowerCase();
+    if (g === '14 dbi') return '33°';
+    if (g === '18 dbi') return '19°';
+    if (g === '21 dbi') return '14°';
+    return null;
+  }
+
+  function applyBeamAngleForGain(specs, variant) {
+    let out = (specs || []).filter(s => !/промінь\s*дс|ширина діаграми|діаграм/i.test(s.label || ''));
+    const beam = beamAngleForVariant(variant);
+    if (!beam) return out;
+    const gainIdx = out.findIndex(s => /^підсилення$/i.test(s.label || ''));
+    const insertAt = gainIdx >= 0 ? gainIdx + 1 : out.length;
+    out.splice(insertAt, 0, { label: 'Ширина діаграми', value: beam });
+    return out;
+  }
+
+  function applyVariantPhysicalSpecs(specs, variant) {
+    if (!variant || (!variant.specSize && !variant.specWeight)) return specs || [];
+    let out = (specs || []).filter(s => !/габарит|розмір|вага/i.test(s.label || ''));
+    if (variant.specSize) out.push({ label: 'Розміри', value: String(variant.specSize) });
+    if (variant.specWeight) out.push({ label: 'Вага', value: String(variant.specWeight) });
+    return out;
+  }
+
+  // Shared across every released horn variant (placeholders unchanged).
+  function ensureReleasedCommonSpecs(product, specs) {
+    if (!isReleasedHornAntenna(product)) return specs || [];
+    const commons = [
+      { label: 'Потужність', value: '50 Вт' },
+      { label: 'Вхідний опір', value: '50 Ом' },
+      { label: 'ККД', value: '90%' },
+      { label: 'Температура', value: '-40…+85 °C' },
+      { label: 'Матеріал', value: 'Алюміній' }
+    ];
+    const commonLabels = new Set(commons.map(c => c.label.toLowerCase()));
+    const out = (specs || []).filter(s => !commonLabels.has(String(s.label || '').trim().toLowerCase()));
+    return out.concat(commons.map(c => ({ label: c.label, value: c.value })));
+  }
+
   // 16 dBi antennas: owner-confirmed VSWR note. Drop КСХ-threshold band rows that would
   // contradict «менше 1.5 у робочому діапазоні»; keep a plain frequency range when needed.
   function applySixteenDbiVswrNote(product, specs, variant) {
@@ -3423,6 +3474,8 @@
 
   function catalogSpecsFallback(product, variant) {
     let specs = (product.specs || []).map(s => ({ label: s.label, value: s.value }));
+    // Beam is gain-based; strip static product beam rows (e.g. 14 dBi 33°).
+    specs = specs.filter(s => !/промінь\s*дс|ширина діаграми|діаграм/i.test(s.label || ''));
     if (variant && variant.label) {
       const idx = specs.findIndex(s => /^підсилення$/i.test(s.label || ''));
       if (idx >= 0) specs[idx] = { label: specs[idx].label, value: variant.label };
@@ -3430,6 +3483,14 @@
     }
     if (isSixteenDbiVariant(variant)) {
       specs = applySixteenDbiVswrNote(product, specs, variant);
+    }
+    // Multi-variant catalog fallback: product-level size/weight belong to another gain
+    // unless this variant carries its own specSize/specWeight (or datasheet ds*).
+    if (variant && (product.variants || []).length > 1) {
+      const hasOwnPhysical = !!(variant.specSize || variant.specWeight || (variant.dsSize && variant.dsWeight));
+      if (!hasOwnPhysical) {
+        specs = specs.filter(s => !/габарит|розмір|вага/i.test(s.label || ''));
+      }
     }
     return specs;
   }
@@ -3457,6 +3518,10 @@
     if (isSixteenDbiVariant(variant) && fromSheet) {
       specs = applySixteenDbiVswrNote(product, specs, variant);
     }
+    specs = applyVariantPhysicalSpecs(specs, variant);
+    // Single label «Ширина діаграми»; omit for 16 dBi until owner publishes the angle.
+    specs = applyBeamAngleForGain(specs, variant);
+    specs = ensureReleasedCommonSpecs(product, specs);
     return specs;
   }
 
@@ -3901,7 +3966,7 @@
     if (freq) specs.push({ label: freq.label, value: freq.value });
     specs.push({ label: 'Підсилення', value: variant.label });
     resolved.forEach(s => {
-      if (/потужність|вага|^\s*ксх\s*$/i.test(s.label)) {
+      if (/потужність|вага|розмір|габарит|^\s*ксх\s*$/i.test(s.label)) {
         specs.push({ label: s.label, value: s.value });
       }
     });
