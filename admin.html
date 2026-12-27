@@ -1272,10 +1272,10 @@ function parseProducts() {
 // Якщо їх не зберегти тут, наступна публікація перезапише картки generic-шаблоном
 // і зітре реальні фото/ціни/короткі описи.
 function parseCatalogCards() {
-  // Optional trailing .qc-badge / legacy .vswr-teaser must be allowed so admin can still parse img/shortDesc/price.
+  // Optional .product-tag / trailing .qc-badge / legacy .vswr-teaser so admin can still parse img/shortDesc/price.
+  // Antenna catalog previews no longer include the «Антени» tag or R&S QC badge (QC is detail-modal only).
   // Catalog titles may be plain text or nested (.product-title-base / .product-freq); store keeps plain p.title.
-  // VSWR / КСХН graph is detail-modal only — tolerate old saved teasers if present.
-  const cardRegex = /<div class="product-card" onclick="openModal\('([^']+)'\)"><div class="product-img">(?:<img src="([^"]*)"[^>]*>|<svg[\s\S]*?<\/svg>)<span class="product-tag">[^<]*<\/span><\/div><div class="product-info"><h3>[\s\S]*?<\/h3><p>([^<]*)<\/p>(?:<span class="stock-badge[^"]*">[^<]*<\/span>)?(?:<span class="product-price">([^<]*)<\/span>)?(?:<span class="qc-badge">[^<]*<\/span>)?(?:<button[\s\S]*?class="vswr-teaser"[\s\S]*?<\/button>)?<\/div><\/div>/g;
+  const cardRegex = /<div class="product-card" onclick="openModal\('([^']+)'\)"><div class="product-img">(?:<img src="([^"]*)"[^>]*>|<svg[\s\S]*?<\/svg>)(?:<span class="product-tag">[^<]*<\/span>)?<\/div><div class="product-info"><h3>[\s\S]*?<\/h3><p>([^<]*)<\/p>(?:<span class="stock-badge[^"]*">[^<]*<\/span>)?(?:<span class="product-price">([^<]*)<\/span>)?(?:<span class="qc-badge">[^<]*<\/span>)?(?:<button[\s\S]*?class="vswr-teaser"[\s\S]*?<\/button>)?<\/div><\/div>/g;
   let cm;
   while ((cm = cardRegex.exec(workingHTML)) !== null) {
     const [, id, img, cardText, cardPrice] = cm;
@@ -1542,13 +1542,10 @@ function buildProductCardHTML(id, p) {
   const priceHTML = p.cardPrice ? `<span class="product-price">${esc(p.cardPrice)}</span>` : '';
   const inStock = p.inStock !== false;
   const stockHTML = `<span class="stock-badge ${inStock ? 'in-stock' : 'out-of-stock'}">${inStock ? 'В наявності' : 'Немає в наявності'}</span>`;
-  // Released antenna cards keep the R&S QC badge across admin publish cycles.
-  // In-development placeholders (title like «В процесі розробки...») are not tested yet — no badge.
-  const inDevelopment = /розробк/i.test(p.title || '');
-  const qcHTML = id.startsWith('ant') && !inDevelopment
-    ? `<span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span>`
-    : '';
-  return `      <div class="product-card" onclick="openModal('${id}')"><div class="product-img">${imgPart}<span class="product-tag">${esc(p.tag)}</span></div><div class="product-info"><h3>${esc(p.title)}</h3><p>${esc(shortD)}</p>${stockHTML}${priceHTML}${qcHTML}</div></div>`;
+  // Antenna card previews omit the category tag and R&S QC badge (QC is shown in the product detail modal).
+  // Other categories keep the product-tag so non-antenna cards stay labeled after republish.
+  const tagHTML = id.startsWith('ant') ? '' : `<span class="product-tag">${esc(p.tag)}</span>`;
+  return `      <div class="product-card" onclick="openModal('${id}')"><div class="product-img">${imgPart}${tagHTML}</div><div class="product-info"><h3>${esc(p.title)}</h3><p>${esc(shortD)}</p>${stockHTML}${priceHTML}</div></div>`;
 }
 
 function buildCatalogSection() {

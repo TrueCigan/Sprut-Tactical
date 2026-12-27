@@ -1270,6 +1270,20 @@
       margin-bottom: 8px;
       display: inline-block;
     }
+    .modal-tag[hidden] {
+      display: none !important;
+    }
+
+    .modal-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .modal-status-row .stock-badge {
+      margin: 0;
+    }
 
     .modal-header h3 {
       font-family: var(--font-heading);
@@ -1378,6 +1392,14 @@
       padding: 5px 9px;
       border-radius: 2px;
       line-height: 1.2;
+    }
+
+    /* QC badge lives in the product detail modal (not on catalog/featured previews) */
+    .modal-status-row .modal-qc {
+      margin-top: 0;
+    }
+    .modal-qc[hidden] {
+      display: none !important;
     }
 
     /* VSWR / КСХН measurement teaser (catalog card + product modal) */
@@ -2453,13 +2475,13 @@
             <!-- Антени -->
   <div class="cat-panel" id="cat-ant">
     <div class="catalog-grid">
-      <div class="product-card" onclick="openModal('ant1')"><div class="product-img"><img src="6-7 рупор.jpg" alt="Рупорна антена SPRUT TACTICAL 6–7 ГГц з алюмінієвого хвилеводу"><span class="product-tag">Антени</span></div><div class="product-info"><h3>РУПОРНА АНТЕНА 6–7 ГГц</h3><p>Варіації підсилення: 14 / 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 6100 ₴</span><span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span></div></div>
-      <div class="product-card" onclick="openModal('ant2')"><div class="product-img"><img src="Рупор 5-6.jpg" alt="Рупорна антена SPRUT TACTICAL 5–6 ГГц з алюмінієвого хвилеводу"><span class="product-tag">Антени</span></div><div class="product-info"><h3>РУПОРНА АНТЕНА 5–6 ГГц</h3><p>Варіації підсилення: 14 / 16 / 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 6500 ₴</span><span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span></div></div>
-      <div class="product-card" onclick="openModal('ant11')"><div class="product-img"><img src="6-7 рупор.jpg" alt="Рупорна антена SPRUT TACTICAL 7–8 ГГц з алюмінієвого хвилеводу"><span class="product-tag">Антени</span></div><div class="product-info"><h3>РУПОРНА АНТЕНА 7–8 ГГц</h3><p>Варіації підсилення: 14 / 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 5500 ₴</span><span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span></div></div>
-      <div class="product-card" onclick="openModal('ant13')"><div class="product-img"><img src="Рупора_8-9.png" alt="Рупорна антена SPRUT TACTICAL 8–9 ГГц з алюмінієвого хвилеводу"><span class="product-tag">Антени</span></div><div class="product-info"><h3>РУПОРНА АНТЕНА 8–9 ГГц</h3><p>Варіації підсилення: 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 5800 ₴</span><span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span></div></div>
-      <div class="product-card" onclick="openModal('ant14')"><div class="product-img"><img src="Рупора.jpg" alt="Рупорна антена SPRUT TACTICAL 4–5 ГГц з алюмінієвого хвилеводу"><span class="product-tag">Антени</span></div><div class="product-info"><h3>РУПОРНА АНТЕНА 4–5 ГГц</h3><p>Підсилення: 15 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 8700 ₴</span><span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span></div></div>
-      <div class="product-card" onclick="openModal('ant3')"><div class="product-img"><svg viewBox="0 0 24 24"><path d="M5 12.5C5 8.36 8.36 5 12.5 5S20 8.36 20 12.5"/><path d="M8 12.5C8 10.01 10.01 8 12.5 8S17 10.01 17 12.5"/><circle cx="12.5" cy="12.5" r="1.5"/><line x1="12.5" y1="14" x2="12.5" y2="20"/></svg><span class="product-tag">Антени</span></div><div class="product-info"><h3>В процесі розробки...</h3><p>Опис буде додано пізніше.</p><span class="stock-badge out-of-stock">Немає в наявності</span></div></div>
-      <div class="product-card" onclick="openModal('ant4')"><div class="product-img"><svg viewBox="0 0 24 24"><path d="M5 12.5C5 8.36 8.36 5 12.5 5S20 8.36 20 12.5"/><path d="M8 12.5C8 10.01 10.01 8 12.5 8S17 10.01 17 12.5"/><circle cx="12.5" cy="12.5" r="1.5"/><line x1="12.5" y1="14" x2="12.5" y2="20"/></svg><span class="product-tag">Антени</span></div><div class="product-info"><h3>В процесі розробки...</h3><p>Опис буде додано пізніше.</p><span class="stock-badge out-of-stock">Немає в наявності</span></div></div>
+      <div class="product-card" onclick="openModal('ant1')"><div class="product-img"><img src="6-7 рупор.jpg" alt="Рупорна антена SPRUT TACTICAL 6–7 ГГц з алюмінієвого хвилеводу"></div><div class="product-info"><h3>РУПОРНА АНТЕНА 6–7 ГГц</h3><p>Варіації підсилення: 14 / 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 6100 ₴</span></div></div>
+      <div class="product-card" onclick="openModal('ant2')"><div class="product-img"><img src="Рупор 5-6.jpg" alt="Рупорна антена SPRUT TACTICAL 5–6 ГГц з алюмінієвого хвилеводу"></div><div class="product-info"><h3>РУПОРНА АНТЕНА 5–6 ГГц</h3><p>Варіації підсилення: 14 / 16 / 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 6500 ₴</span></div></div>
+      <div class="product-card" onclick="openModal('ant11')"><div class="product-img"><img src="6-7 рупор.jpg" alt="Рупорна антена SPRUT TACTICAL 7–8 ГГц з алюмінієвого хвилеводу"></div><div class="product-info"><h3>РУПОРНА АНТЕНА 7–8 ГГц</h3><p>Варіації підсилення: 14 / 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 5500 ₴</span></div></div>
+      <div class="product-card" onclick="openModal('ant13')"><div class="product-img"><img src="Рупора_8-9.png" alt="Рупорна антена SPRUT TACTICAL 8–9 ГГц з алюмінієвого хвилеводу"></div><div class="product-info"><h3>РУПОРНА АНТЕНА 8–9 ГГц</h3><p>Варіації підсилення: 18 / 21 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 5800 ₴</span></div></div>
+      <div class="product-card" onclick="openModal('ant14')"><div class="product-img"><img src="Рупора.jpg" alt="Рупорна антена SPRUT TACTICAL 4–5 ГГц з алюмінієвого хвилеводу"></div><div class="product-info"><h3>РУПОРНА АНТЕНА 4–5 ГГц</h3><p>Підсилення: 15 dBi</p><span class="stock-badge in-stock">В наявності</span><span class="product-price">від 8700 ₴</span></div></div>
+      <div class="product-card" onclick="openModal('ant3')"><div class="product-img"><svg viewBox="0 0 24 24"><path d="M5 12.5C5 8.36 8.36 5 12.5 5S20 8.36 20 12.5"/><path d="M8 12.5C8 10.01 10.01 8 12.5 8S17 10.01 17 12.5"/><circle cx="12.5" cy="12.5" r="1.5"/><line x1="12.5" y1="14" x2="12.5" y2="20"/></svg></div><div class="product-info"><h3>В процесі розробки...</h3><p>Опис буде додано пізніше.</p><span class="stock-badge out-of-stock">Немає в наявності</span></div></div>
+      <div class="product-card" onclick="openModal('ant4')"><div class="product-img"><svg viewBox="0 0 24 24"><path d="M5 12.5C5 8.36 8.36 5 12.5 5S20 8.36 20 12.5"/><path d="M8 12.5C8 10.01 10.01 8 12.5 8S17 10.01 17 12.5"/><circle cx="12.5" cy="12.5" r="1.5"/><line x1="12.5" y1="14" x2="12.5" y2="20"/></svg></div><div class="product-info"><h3>В процесі розробки...</h3><p>Опис буде додано пізніше.</p><span class="stock-badge out-of-stock">Немає в наявності</span></div></div>
     </div>
   </div>
 
@@ -2684,7 +2706,10 @@
       <div>
         <span class="modal-tag" id="modalTag"></span>
         <h3 id="modalTitle"></h3>
-        <span class="stock-badge" id="modalStock"></span>
+        <div class="modal-status-row">
+          <span class="stock-badge" id="modalStock"></span>
+          <span class="qc-badge modal-qc" id="modalQc" hidden>✓ Перевірено на R&amp;S ZNH18</span>
+        </div>
       </div>
       <button class="modal-close" onclick="closeModalDirect()">✕</button>
     </div>
@@ -3242,13 +3267,28 @@
         if (idx >= 0) currentVariantIndex = idx;
       }
     }
-    document.getElementById('modalTag').textContent = p.tag;
+    const tagEl = document.getElementById('modalTag');
+    // Antenna category is already clear from the product title; hide the tag in the detail modal too.
+    // Keep modalTag for non-antenna categories (РЕБ / other) when those cards open.
+    if (id.startsWith('ant')) {
+      tagEl.hidden = true;
+      tagEl.textContent = '';
+    } else {
+      tagEl.hidden = false;
+      tagEl.textContent = p.tag || '';
+    }
     document.getElementById('modalTitle').textContent = p.title;
     document.getElementById('modalDesc').textContent = p.desc;
     const stockEl = document.getElementById('modalStock');
     const inStock = p.inStock !== false;
     stockEl.textContent = inStock ? 'В наявності' : 'Немає в наявності';
     stockEl.className = 'stock-badge ' + (inStock ? 'in-stock' : 'out-of-stock');
+    const qcEl = document.getElementById('modalQc');
+    if (qcEl) {
+      // Same rule as the former catalog preview badge: released antennas only.
+      const showQc = id.startsWith('ant') && !/розробк/i.test(p.title || '');
+      qcEl.hidden = !showQc;
+    }
     const vswrEl = document.getElementById('modalVswr');
     if (p.vswr && p.vswr.img) {
       vswrEl.style.display = '';
@@ -3851,7 +3891,6 @@
       const hasPrice = variant.price !== undefined && variant.price !== null && variant.price !== '';
       const specs = featuredSpecsForVariant(p, variant);
       const name = `${p.title}, ${variant.label}`;
-      const showQc = p.tag === 'Антени' && !/розробк/i.test(p.title || '');
       const titleParts = splitAntennaTitle(p.title);
       const titleHTML = titleParts.freq
         ? `${antennaTitleHTML(p.title)}<span class="featured-gain">${escapeHtml(variant.label)}</span>`
@@ -3871,7 +3910,6 @@
           </div>
           <div class="featured-meta">
             ${hasPrice ? `<span class="product-price">${escapeHtml(fmtPrice(variant.price))}</span>` : ''}
-            ${showQc ? `<span class="qc-badge">✓ Перевірено на R&amp;S ZNH18</span>` : ''}
           </div>
           <div class="featured-actions">
             <button type="button" class="btn-secondary" onclick="openModal('${item.id}', '${escapeHtml(variant.label)}')">Детальніше</button>
