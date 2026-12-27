@@ -1241,7 +1241,7 @@ function parseProducts() {
     const inStockM = body.match(/inStock:\s*(true|false)/);
     const inStock = inStockM ? inStockM[1] === 'true' : true;
     // Деякі товари мають додаткові поля (variants/polarizations/datasheets/vswr,
-    // а також плоскі ds* / specVswr характеристики варіантів),
+    // а також плоскі ds* / specVswr / specSize / specWeight характеристики варіантів),
     // які ця адмінка не редагує напряму — зберігаємо їх "як є", щоб не втратити при збереженні.
     let extraRaw = '';
     const vIdx = body.indexOf('variants:');
