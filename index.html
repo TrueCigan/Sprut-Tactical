@@ -3332,7 +3332,7 @@
     return !!(variant && variant.dsRange && variant.dsWeight && variant.dsSize);
   }
 
-  function datasheetSpecsFromVariant(variant) {
+  function datasheetSpecsFromVariant(variant, polarizationLabel) {
     if (!variantHasDatasheetSpecs(variant)) return null;
     const rows = [];
     const push = (label, value) => {
@@ -3342,7 +3342,8 @@
     push('Діапазон частот', variant.dsRange);
     push('Підсилення', variant.dsGain);
     push('Ширина діаграми', variant.dsBeam);
-    push('Поляризація', variant.dsPol);
+    // Detail table follows the selector; datasheet RHCP is only the default when none is selected.
+    push('Поляризація', polarizationLabel || variant.dsPol);
     push('КСХ', variant.dsVswr);
     push("Роз'єм", variant.dsConnector);
     push('Розміри', variant.dsSize);
@@ -3368,10 +3369,22 @@
     return specs;
   }
 
-  function specsForSelection(product, variantIndex) {
+  function selectedPolarizationLabel(product, variantIndex) {
+    if (!product) return '';
+    const variant = (product.variants && product.variants[variantIndex]) || null;
+    const pol = (variant && variant.polarizations) || product.polarizations;
+    if (!pol || !pol.length) return '';
+    const idx = Math.min(Math.max(currentPolarizationIndex || 0, 0), pol.length - 1);
+    return (pol[idx] && pol[idx].label) ? String(pol[idx].label).trim() : '';
+  }
+
+  function specsForSelection(product, variantIndex, polarizationLabel) {
     if (!product) return [];
     const variant = (product.variants && product.variants[variantIndex]) || null;
-    const fromSheet = datasheetSpecsFromVariant(variant);
+    const polLabel = polarizationLabel != null
+      ? polarizationLabel
+      : selectedPolarizationLabel(product, variantIndex);
+    const fromSheet = datasheetSpecsFromVariant(variant, polLabel);
     if (fromSheet) return fromSheet.concat(catalogFieldsNotOnDatasheet(product));
     return catalogSpecsFallback(product, variant);
   }
@@ -3387,7 +3400,7 @@
     if (!p || !specsEl) return;
     const idx = p.variants ? currentVariantIndex : 0;
     const variant = p.variants ? p.variants[idx] : null;
-    const specs = specsForSelection(p, idx);
+    const specs = specsForSelection(p, idx, selectedPolarizationLabel(p, idx));
     specsEl.innerHTML = specs.map(s =>
       `<div class="modal-spec"><strong>${escapeHtml(s.label)}</strong><span>${escapeHtml(s.value)}</span></div>`
     ).join('');
@@ -3442,6 +3455,7 @@
     renderPolarizationOptions();
     updateModalPrice();
     updateModalAddBtn();
+    renderModalSpecs();
   }
 
   function currentPrice() {
