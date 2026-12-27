@@ -282,6 +282,26 @@
 
     .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* Datasheet download: range + gain of the exact file, wraps on narrow screens */
+    .btn-datasheet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      text-decoration: none;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.3;
+      letter-spacing: 0.7px;
+      padding: 12px 14px;
+    }
+
+    .btn-datasheet svg {
+      flex-shrink: 0;
+    }
+
     .hero-stats {
       grid-area: stats;
       display: grid;
@@ -1683,6 +1703,15 @@
       background: transparent;
     }
 
+    .featured-actions .btn-datasheet {
+      width: auto;
+      flex: 1 1 auto;
+      padding: 8px 10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.6px;
+      line-height: 1.25;
+    }
+
     @media (max-width: 900px) {
       #home {
         grid-template-columns: 1fr;
@@ -1719,6 +1748,13 @@
         justify-content: center;
         text-align: center;
         padding: 8px 10px;
+      }
+      .featured-actions .btn-datasheet {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 8px 8px;
+        font-size: 0.64rem;
+        letter-spacing: 0.45px;
       }
     }
 
@@ -2002,6 +2038,12 @@
 
       .modal-body {
         padding: 16px;
+      }
+
+      .btn-datasheet {
+        font-size: 0.78rem;
+        letter-spacing: 0.45px;
+        padding: 10px 12px;
       }
 
       .modal-specs {
@@ -3240,17 +3282,39 @@
     document.body.style.overflow = 'hidden';
   }
 
+  // Datasheet path for this exact variant only. Empty/missing entries are not replaced
+  // with another variant's file (e.g. 5–6 ГГц 16 dBi has no passport).
+  function datasheetFileForVariant(product, variantIndex) {
+    if (!product || !Array.isArray(product.datasheets)) return '';
+    const file = product.datasheets[variantIndex];
+    return (typeof file === 'string' && file.trim()) ? file.trim() : '';
+  }
+
+  function datasheetDownloadLabel(product, variant) {
+    const { freq } = splitAntennaTitle(product && product.title);
+    const gain = variant && variant.label ? String(variant.label).trim() : '';
+    const detail = [freq, gain].filter(Boolean).join(', ');
+    return detail ? `Завантажити паспорт ${detail}` : 'Завантажити паспорт';
+  }
+
+  function datasheetButtonHTML(file, label) {
+    const safeLabel = escapeHtml(label);
+    return `<a href="${escapeHtml(file)}" target="_blank" rel="noopener" class="btn-secondary btn-datasheet" aria-label="${safeLabel}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        ${safeLabel}
+      </a>`;
+  }
+
   function updateModalDatasheet() {
     const p = products[currentModalId];
     const el = document.getElementById('modalDatasheet');
+    if (!p || !el) return;
     const idx = p.variants ? currentVariantIndex : 0;
-    const file = p.datasheets ? p.datasheets[idx] : null;
+    const variant = p.variants ? p.variants[idx] : null;
+    const file = datasheetFileForVariant(p, idx);
     if (file) {
       el.style.display = '';
-      el.innerHTML = `<a href="${file}" target="_blank" class="btn-secondary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Завантажити технічний паспорт (PDF)
-      </a>`;
+      el.innerHTML = datasheetButtonHTML(file, datasheetDownloadLabel(p, variant));
     } else {
       el.style.display = 'none';
       el.innerHTML = '';
@@ -3682,7 +3746,8 @@
       if (variantIndex < 0) return '';
       const variant = p.variants[variantIndex];
       const img = getCatalogCardImage(item.id);
-      const datasheet = (p.datasheets && p.datasheets[variantIndex]) ? p.datasheets[variantIndex] : '';
+      const datasheet = datasheetFileForVariant(p, variantIndex);
+      const datasheetLabel = datasheet ? datasheetDownloadLabel(p, variant) : '';
       const hasPrice = variant.price !== undefined && variant.price !== null && variant.price !== '';
       const specs = featuredSpecsForVariant(p, variant);
       const name = `${p.title}, ${variant.label}`;
@@ -3710,7 +3775,7 @@
           </div>
           <div class="featured-actions">
             <button type="button" class="btn-secondary" onclick="openModal('${item.id}', '${escapeHtml(variant.label)}')">Детальніше</button>
-            ${datasheet ? `<a class="btn-secondary" href="${escapeHtml(datasheet)}" target="_blank" rel="noopener">Даташит</a>` : ''}
+            ${datasheet ? `<a class="btn-secondary btn-datasheet" href="${escapeHtml(datasheet)}" target="_blank" rel="noopener" aria-label="${escapeHtml(datasheetLabel)}">${escapeHtml(datasheetLabel)}</a>` : ''}
             <button type="button" class="btn-primary" onclick="startRfq('${item.id}', '${escapeHtml(variant.label)}')">Запит на партію</button>
           </div>
         </div>
